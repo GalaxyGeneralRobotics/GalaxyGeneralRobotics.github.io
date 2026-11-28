@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision</title>
+<meta name="description" content="ALV is a progressive framework that learns Action, Language, and Vision in this order, building humanoid whole-body intelligence from the body up.">
+<link rel="canonical" href="https://galaxygeneralrobotics.github.io/alv/">
+<meta property="og:url" content="https://galaxygeneralrobotics.github.io/alv/">
+<meta property="og:title" content="ALV: Advancing Whole-Body Intelligence in Reverse">
+<meta property="og:description" content="From Action to Language to Vision: a bottom-up path toward humanoid whole-body intelligence, where higher-level capabilities build upon reliable motion.">
+<meta property="og:image" content="https://galaxygeneralrobotics.github.io/alv/assets/img/film_poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF9F5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-stage="a">
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- ============================================================ NAV -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top" aria-label="ALV home"><b class="ca">A</b><b class="cl">L</b><b class="cv">V</b></a>
+    <div class="nav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#evolution">Idea</a>
+      <a href="#action">Action</a>
+      <a href="#language">Language</a>
+      <a href="#streaming">Streaming</a>
+      <a href="#vision">Vision</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+    <div class="nav-cta">
+      <a class="pill pill-ghost" href="#" data-todo="arxiv">Paper</a>
+      <button class="pill pill-ink" data-film>Film <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<header class="hero" id="top">
+  <div class="hero-aura" aria-hidden="true"><i class="au-a"></i><i class="au-l"></i><i class="au-v"></i></div>
+  <p class="eyebrow hero-eyebrow">Humanoid whole-body intelligence, in reverse</p>
+  <h1 class="wordmark" aria-label="ALV">
+    <span class="wm wm-a"><span>A</span><small>Action</small></span>
+    <span class="wm wm-l"><span>L</span><small>Language</small></span>
+    <span class="wm wm-v"><span>V</span><small>Vision</small></span>
+  </h1>
+  <p class="hero-title">Advancing Whole-Body Intelligence in Reverse,<br>from <em class="ca">Action</em> to <em class="cl">Language</em> to <em class="cv">Vision</em></p>
+
+  <p class="authors">
+    <span>Zhuo Cao<sup>1,3,*</sup></span>
+    <span>Yingsheng Zhang<sup>1,3,*</sup></span>
+    <span>Zekun Qi<sup>1,3,*</sup></span>
+    <span>Xuchuan Chen<sup>1,3</sup></span>
+    <span>Zekai Li<sup>1,3</sup></span>
+    <span>Dairu Liu<sup>2,3</sup></span>
+    <span>Ruixi Yu<sup>1,3</sup></span>
+    <span>Luyang Niu<sup>2,3</sup></span>
+    <span>He Wang<sup>2,3,†</sup></span>
+    <span>Li Yi<sup>1,3,†</sup></span>
+  </p>
+  <p class="affils"><span><sup>1</sup>Tsinghua University</span><span><sup>2</sup>Peking University</span><span><sup>3</sup>Galbot</span></p>
+  <p class="notes"><span><sup>*</sup>Equal contribution, order decided randomly</span><span class="sep">·</span><span><sup>†</sup>Corresponding author</span></p>
+
+  <div class="logos" aria-label="Affiliations">
+    <img src="assets/logos/tsinghua_lockup.svg" alt="Tsinghua University" height="40">
+    <img src="assets/logos/pku_lockup.svg" alt="Peking University" height="38">
+    <img src="assets/logos/galbot_logo.svg" alt="Galbot" height="20">
+  </div>
+
+  <div class="cta-row">
+    <a class="btn" href="#" data-todo="arxiv"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 2.5V6H15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>arXiv</a>
+    <a class="btn" href="#" data-todo="pdf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF</a>
+    <button class="btn btn-ink" data-film><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>Watch the film</button>
+    <a class="btn" href="#bibtex"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h8M6 8h8M6 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>BibTeX</a>
+  </div>
+</header>
+
+<!-- ============================================================ REEL -->
+<section class="reel reveal" id="reel" data-seg="l" aria-label="Highlight reel">
+  <div class="reel-frame">
+    <video class="autoplay" muted loop playsinline preload="metadata" poster="assets/img/hero_poster.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="reel-shade" aria-hidden="true"></div>
+    <div class="reel-caps reel-l" aria-hidden="true">
+      <span class="cap" style="--i:0">“a person performs a robot dance, moving their arms in different directions.”</span>
+      <span class="cap" style="--i:1">“a person performs hip hop rooftop slide moves with lateral movements.”</span>
+      <span class="cap" style="--i:2">“a person turns to the side and does an energetic egyptian-style dance.”</span>
+    </div>
+    <div class="reel-caps reel-v" aria-hidden="true">
+      <span class="cap" style="--c:0;--r:0">“throw the rubbish into the box”</span>
+      <span class="cap" style="--c:1;--r:0">“pull the chair”</span>
+      <span class="cap" style="--c:0;--r:1">“pull the curtain”</span>
+      <span class="cap" style="--c:1;--r:1">“open the wardrobe and take the clothes”</span>
+    </div>
+  </div>
+  <div class="reel-bar">
+    <div class="reel-tag">
+      <span class="reel-dot"></span>
+      <b class="t-l">Language</b><b class="t-v">Vision</b>
+      <span class="t-l">whole-body motion generated from text · physical G1 · 1×</span>
+      <span class="t-v">autonomous household tasks from images and an instruction · 1×</span>
+    </div>
+    <button class="reel-film" data-film aria-label="Watch the film">
+      <span class="reel-play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.6v10.8l8.6-5.4z" fill="currentColor"/></svg></span>
+      <span><b>Watch the film</b><small>3 min · sound on</small></span>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================ STATS -->
+<section class="stats wrap" aria-label="Highlights">
+  <div class="stat reveal" style="--c:var(--a)">
+    <p class="stat-k">Action</p>
+    <p class="stat-n"><span data-count="12.08" data-dec="2">12.08</span><small>mm</small></p>
+    <p class="stat-d">Executed error after encode, decode and track. Tracking the reference motion directly gives 12.01 mm.</p>
+  </div>
+  <div class="stat reveal" style="--c:var(--l)">
+    <p class="stat-k">Language</p>
+    <p class="stat-n"><span data-count="0" data-dec="1">0.0</span><small>% falls</small></p>
+    <p class="stat-d">Maximum fall rate in 5× prolonged open-loop rollouts under 100 N pushes. Text-to-motion baselines: 2.2–63.2%.</p>
+  </div>
+  <div class="stat reveal" style="--c:var(--l)">
+    <p class="stat-k">Streaming</p>
+    <p class="stat-n"><span data-count="40.0" data-dec="1">40.0</span><small>%</small></p>
+    <p class="stat-d">Rule success after an instruction changes mid-motion, up from 26.6% for single-instruction ALV, with no added parameters.</p>
+  </div>
+  <div class="stat reveal" style="--c:var(--v)">
+    <p class="stat-k">Vision</p>
+    <p class="stat-n">+<span data-count="16.7" data-dec="1">16.7</span><small>pts</small></p>
+    <p class="stat-d">HumanoidArena overall success over random action initialization (79.0 vs 62.4), first-class among community baselines.</p>
+  </div>
+</section>
+
+<!-- ============================================================ ABSTRACT -->
+<section class="abstract wrap narrow" id="abstract">
+  <p class="eyebrow reveal">Abstract</p>
+  <div class="abstract-body reveal">
+    <p>Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body demonstrations are scarce, and imperfect motion can compromise balance. We argue that whole-body intelligence should instead be built <b>from the body up</b>, establishing reliable motor capabilities before introducing language and vision.</p>
+    <p>We present ALV, a progressive framework that learns <b class="ca">Action</b>, <b class="cl">Language</b>, and <b class="cv">Vision</b> in this order. First, we construct an execution-grounded action space from tracker-verified motion. We then train a language-conditioned flow policy that generates and continually reconditions whole-body motion from instructions and proprioception, enabling interactive control as intent changes. Finally, we introduce visual conditioning and post-train the generative backbone on teleoperated demonstrations.</p>
+    <p>Experiments show that ALV generates realistic motions with strong execution robustness across trackers, perturbations, and long horizons, while significantly improving online instruction switching. Furthermore, the learned motion prior enhances subsequent VLA training, achieving first-class performance among humanoid models. ALV offers a bottom-up path toward humanoid whole-body intelligence, where higher-level capabilities build upon reliable motion.</p>
+  </div>
+</section>
+
+<!-- ============================================================ EVOLUTION -->
+<section class="evo" id="evolution">
+  <div class="wrap narrow center">
+    <p class="eyebrow reveal">Why in reverse</p>
+    <h2 class="display reveal"><span class="strike">Not from vision down.</span><br><span class="grad-text">From the body up.</span></h2>
+    <p class="lede reveal">Manipulation policies build on the visual and semantic priors of pretrained vision-language or video models, and learn action generation from large collections of demonstrations. Extending this recipe to humanoid whole-body intelligence presents two fundamental challenges.</p>
+  </div>
+
+  <div class="challenges wrap">
+    <article class="challenge reveal">
+      <p class="ch-n">01</p>
+      <h3>Whole-body demonstrations are far harder to collect.</h3>
+      <p>A humanoid must coordinate its arms, legs and body while keeping balance and managing contacts. Demonstrations often require specialized motion capture, and imperfect tracking limits what can be reliably demonstrated. Whole-body data with synchronized vision, language and actions remains scarce.</p>
+    </article>
+    <article class="challenge reveal">
+      <p class="ch-n">02</p>
+      <h3>Whole-body control is far less forgiving of imperfect motion.</h3>
+      <p>A fixed-base arm can pause, hesitate or correct itself. A humanoid in dynamic motion cannot: small errors in balance, foot contact or body motion accumulate into instability or falls. Motion that looks plausible may be impossible to execute.</p>
+    </article>
+  </div>
+
+  <div class="wrap narrow center">
+    <p class="lede reveal">The available data naturally supports another order. Human motion is abundant; motion paired with language is less so; demonstrations that also include egocentric vision are the scarcest. ALV therefore learns <em class="ca">how to move</em> first, then <em class="cl">what movements language describes</em>, and finally <em class="cv">how to adapt them to the visual world</em>.</p>
+  </div>
+
+  <div class="evo-scrolly wrap">
+    <div class="evo-stage" aria-hidden="true">
+      <div class="evo-card">
+        <div class="evo-axis"><span>capability</span><i></i></div>
+        <div class="strata">
+          <div class="stratum s-v" data-k="v"><span class="s-name">Vision</span><span class="s-q">where to act</span><span class="s-h">11.1 h</span></div>
+          <div class="stratum s-l" data-k="l"><span class="s-name">Language</span><span class="s-q">what to do</span><span class="s-h">1,175 h</span></div>
+          <div class="stratum s-a" data-k="a"><span class="s-name">Action</span><span class="s-q">how to move</span><span class="s-h">2,530 h</span></div>
+        </div>
+        <p class="evo-foot">Each layer: hours of training data ALV uses. Less data, more capability, toward the top.</p>
+      </div>
+    </div>
+    <div class="evo-steps">
+      <article class="evo-step" data-k="a">
+        <p class="step-num ca">01</p>
+        <h3>Action <span>how to move</span></h3>
+        <p>Retargeted human motion may be physically infeasible for a humanoid. ALV executes 2,530 h of in-house motion capture through a whole-body tracker and keeps only faithfully tracked trajectories. A four-stream residual-VQ tokenizer learns a compact representation of them: an action space grounded in what the robot can actually perform.</p>
+      </article>
+      <article class="evo-step" data-k="l">
+        <p class="step-num cl">02</p>
+        <h3>Language <span>what to do</span></h3>
+        <p>A flow-matching diffusion transformer learns to generate motion in this space from 1,175 h of captioned motion, acquiring a broad repertoire of whole-body behaviors without visual demonstrations. Because it is conditioned on proprioception and on motion already committed, the same network can revise its future motion when the instruction changes mid-motion.</p>
+      </article>
+      <article class="evo-step" data-k="v">
+        <p class="step-num cv">03</p>
+        <h3>Vision <span>where to act</span></h3>
+        <p>Visual observations come last. The language-action backbone is post-trained on scarce teleoperated data, 11.1 h on a physical G1, so visual grounding builds on an established motion prior rather than learning motion generation from scratch.</p>
+      </article>
+    </div>
+  </div>
+
+  <figure class="figcard wrap reveal">
+    <button class="zoom" data-zoom="assets/img/fig1_teaser.webp" aria-label="Enlarge figure 1">
+      <picture><source srcset="assets/img/fig1_teaser.webp" type="image/webp"><img src="assets/img/fig1_teaser.jpg" alt="Figure 1: ALV progressively learns Action, Language and Vision; available data shrinks while capability grows." loading="lazy" width="2400" height="1382"></picture>
+    </button>
+    <figcaption><b>Whole-body intelligence from the body up.</b> ALV progressively learns Action, Language, and Vision: how to move, what to do, and where to act. The overview connects each stage's data and capabilities, with examples of language-driven whole-body motion and vision-conditioned action sequences. The data volumes are estimates of publicly available data in the community.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ FRAMEWORK -->
+<section class="band" id="framework">
+  <div class="wrap narrow center">
+    <p class="eyebrow reveal">Framework</p>
+    <h2 class="display-s reveal">Three stages. One growing policy.</h2>
+    <p class="lede reveal">Each stage builds upon the representations learned in the previous one, progressively introducing richer conditioning without learning motor capabilities from scratch.</p>
+  </div>
+  <figure class="figcard wrap wide reveal">
+    <button class="zoom" data-zoom="assets/img/fig2_method.webp" aria-label="Enlarge figure 2">
+      <picture><source srcset="assets/img/fig2_method.webp" type="image/webp"><img src="assets/img/fig2_method.jpg" alt="Figure 2: the ALV framework with Action, Language and Vision bands." loading="lazy" width="2600" height="1263"></picture>
+    </button>
+    <figcaption><b>(1) Action:</b> tracker-verified trajectories train a four-stream residual-VQ motion vocabulary and decoder. <b>(2) Language:</b> a flow-matching policy generates and revises motion from instructions, robot state, and committed motion. Bounded-lookahead decoding and rolling replanning support continuous execution as intent changes. <b>(3) Vision:</b> a pretrained Qwen3-VL-based backbone provides visual context to the transferred language-stage generative trunk, which is adapted to predict native robot actions.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ ACTION -->
+<section class="chapter" id="action" data-stage="a">
+  <div class="wrap">
+    <div class="chapter-head">
+      <p class="chapter-num reveal">01</p>
+      <div>
+        <p class="eyebrow reveal">Action · how to move</p>
+        <h2 class="display-s reveal">A motion vocabulary<br>the robot can execute.</h2>
+        <p class="lede reveal">Human motion is diverse, but retargeted references are not necessarily executable by a humanoid. ALV runs candidate motions through a frozen whole-body tracker in simulation, keeps the stable, faithfully tracked segments, and learns from the <em>realized</em> trajectories rather than the original references. Execution shapes the data used for learning instead of serving only as a final evaluation.</p>
+      </div>
+    </div>
+
+    <div class="pipe reveal" id="pipe">
+      <div class="pipe-top">
+        <p class="pipe-hint"><span class="hint-dot"></span>Hover or tap a stage to see it. The pipeline runs left to right.</p>
+      </div>
+      <ol class="pipe-steps" role="tablist" aria-label="Action pipeline">
+        <li role="presentation"><button class="pstep" role="tab" data-i="0"><span class="pl-k">01 · input</span><b>Human motion <i>m</i></b><small>2,530 h, in-house capture</small><span class="pbar"></span></button></li>
+        <li role="presentation"><button class="pstep" role="tab" data-i="1"><span class="pl-k">02 · execute</span><b>Whole-body tracker <i>T</i></b><small>retargeted, simulated</small><span class="pbar"></span></button></li>
+        <li role="presentation"><button class="pstep" role="tab" data-i="2"><span class="pl-k">03 · filter</span><b>Keep executable <i>T(m)</i></b><small>stable · faithfully tracked</small><span class="pbar"></span></button></li>
+        <li role="presentation"><button class="pstep" role="tab" data-i="3"><span class="pl-k">04 · encode</span><b>Four-stream RVQ</b><small>root · lower · upper · contact</small><span class="pbar"></span></button></li>
+        <li role="presentation"><button class="pstep" role="tab" data-i="4"><span class="pl-k">05 · decode</span><b>Whole-body motion</b><small>bounded look-ahead for online control</small><span class="pbar"></span></button></li>
+      </ol>
+
+      <div class="pipe-panels">
+        <section class="ppanel" data-i="0" role="tabpanel">
+          <div class="pp-vis pp-input">
+            <figure class="pp-art"><img src="assets/img/fig2_human.png" alt="Human motion, drawn as stick figures (from Figure 2)" width="329" height="315"></figure>
+            <span class="pp-arrow" aria-hidden="true"><i></i><small>retarget</small></span>
+            <figure class="pp-video half"><video muted loop playsinline preload="none" poster="assets/video/pipe/track.jpg"><source src="assets/video/pipe/track.mp4" type="video/mp4"></video><figcaption>reference <i>m</i> on the G1</figcaption></figure>
+          </div>
+          <div class="pp-txt">
+            <p class="pp-k">Stage 1 · Input</p>
+            <h4>Start from human motion.</h4>
+            <p>ALV uses 2,530 hours of motion data, all captured in-house. Recordings are retargeted to the Unitree G1 and resampled at 50 Hz. Human motion is diverse, but a retargeted reference is not necessarily executable by a humanoid.</p>
+            <div class="pp-stats"><div><b>2,530 h</b><span>in-house motion capture</span></div><div><b>50 Hz</b><span>retargeted to the G1</span></div></div>
+          </div>
+        </section>
+
+        <section class="ppanel" data-i="1" role="tabpanel">
+          <div class="pp-vis">
+            <figure class="pp-video duo"><video muted loop playsinline preload="none" poster="assets/video/pipe/track.jpg"><source src="assets/video/pipe/track.mp4" type="video/mp4"></video>
+              <figcaption class="l">reference <i>m</i></figcaption><figcaption class="r">executed <i>T(m)</i> · MuJoCo</figcaption>
+              <span class="pp-tracker" aria-hidden="true"><b>T</b><small>frozen tracker</small></span>
+            </figure>
+          </div>
+          <div class="pp-txt">
+            <p class="pp-k">Stage 2 · Execute</p>
+            <h4>Let the robot try it.</h4>
+            <p>A frozen whole-body tracker, Humanoid-GPT, executes every reference in MuJoCo and produces the realized trajectory <i>T(m)</i>. Execution shapes the data used for learning, rather than serving only as a final evaluation.</p>
+            <div class="pp-stats"><div><b>frozen</b><span>whole-body tracker</span></div><div><b>T(m)</b><span>what the robot actually did</span></div></div>
+          </div>
+        </section>
+
+        <section class="ppanel" data-i="2" role="tabpanel">
+          <div class="pp-vis"><canvas class="pp-canvas" id="filterCanvas" aria-label="Animated illustration: candidate segments pass or fail the executability check"></canvas></div>
+          <div class="pp-txt">
+            <p class="pp-k">Stage 3 · Filter</p>
+            <h4>Keep only what is executable.</h4>
+            <p>A segment is kept only if tracking stays stable and faithful. The check covers joints, keypoints and root motion, and requires stable foot contact. The motion space then learns from the realized trajectories rather than from the original references.</p>
+            <p class="pp-eq">𝓔 = { <i>m</i> : stable(<i>T(m)</i>), &nbsp;<i>d</i><sub>track</sub>(<i>T(m)</i>, <i>m</i>) ≤ ε }</p>
+          </div>
+        </section>
+
+        <section class="ppanel" data-i="3" role="tabpanel">
+          <div class="pp-vis pp-codes">
+            <div class="codes-head">
+              <p><b>Motion codes</b> &nbsp;<span class="mono">z<sub>t</sub> = [root; lower; upper; contact] ∈ ℝ<sup>304</sup></span></p>
+              <p class="mono dim">one row every 80 ms · 638 bits per row</p>
+            </div>
+            <canvas class="pp-canvas" id="codes" aria-label="Animated illustration of four motion-code streams"></canvas>
+          </div>
+          <div class="pp-txt">
+            <p class="pp-k">Stage 4 · Encode</p>
+            <h4>A four-stream motion vocabulary.</h4>
+            <p>An encoder and a residual vector quantizer map accepted trajectories into four streams (root, lower body, upper body and contact), each with its own encoder and codebooks. Latent mixing and a shared temporal decoder recover coordinated whole-body motion.</p>
+            <div class="pp-stats"><div><b>2.53</b><span>joint MAE, 10<sup>-3</sup> rad (product VQ 3.93)</span></div><div><b>0</b><span>dead codes</span></div></div>
+          </div>
+        </section>
+
+        <section class="ppanel" data-i="4" role="tabpanel">
+          <div class="pp-vis"><canvas class="pp-canvas" id="decodeCanvas" aria-label="Animated illustration of bounded look-ahead decoding"></canvas></div>
+          <div class="pp-txt">
+            <p class="pp-k">Stage 5 · Decode</p>
+            <h4>Decode while the robot moves.</h4>
+            <p>Generation stays continuous: a predicted latent is projected onto the learned codebooks and decoded into motion. For online control, the context-aware decoder is distilled into a bounded-look-ahead decoder, so future motion is decoded while a committed prefix is being executed.</p>
+            <div class="pp-stats"><div><b>12.08 mm</b><span>executed error after the round trip (reference: 12.01)</span></div><div><b>240 ms</b><span>causal decoder latency</span></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric reveal">
+        <p class="m-h">A compact space that keeps whole-body structure</p>
+        <p class="m-n"><span data-count="2.53" data-dec="2">2.53</span></p>
+        <p class="m-u">joint MAE, 10<sup>-3</sup> rad</p>
+        <p class="m-d">With encoder, decoder, data and bitrate matched, ALV's quantizer best preserves local pose while retaining root motion and contacts. Product VQ: 3.93. FSQ: 15.79.</p>
+      </div>
+      <div class="metric reveal">
+        <p class="m-h">The decisive test is execution</p>
+        <p class="m-n"><span data-count="12.08" data-dec="2">12.08</span><small> mm</small></p>
+        <p class="m-u">executed MPJPE after the codec round trip</p>
+        <p class="m-d">Decoded motion executes within 0.07 mm of direct reference tracking (12.01 mm). MotionBricks (22.29 mm) and SONIC tokens (43.70 mm) do worse despite receiving ground-truth root trajectories.</p>
+      </div>
+      <div class="metric reveal">
+        <p class="m-h">Ready for online control</p>
+        <p class="m-n"><span data-count="240" data-dec="0">240</span><small> ms</small></p>
+        <p class="m-u">causal decoder latency</p>
+        <p class="m-d">With less look-ahead, the causal decoder still executes faithfully (12.78 mm), versus 560 ms for the full decoder, 1,000 ms for SONIC tokens and 2,133 ms for MotionBricks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ LANGUAGE -->
+<section class="chapter tint-l" id="language" data-stage="l">
+  <div class="wrap">
+    <div class="chapter-head">
+      <p class="chapter-num reveal">02</p>
+      <div>
+        <p class="eyebrow reveal">Language · what to do</p>
+        <h2 class="display-s reveal">Type a sentence.<br>The whole body answers.</h2>
+        <p class="lede reveal">With an executable motion space in place, the next challenge is behavior that can be commanded, and revised, while the robot moves. A diffusion transformer predicts latent motion by flow matching, conditioned on the instruction, proprioception and the motion already committed. A frozen Qwen3-VL-2B-Instruct supplies instruction features without images. Training uses 1,175 h of captioned motion. Every clip below is generated from its prompt and executed on a physical G1 at 1×.</p>
+      </div>
+    </div>
+
+    <div class="console reveal" id="console">
+      <div class="console-side">
+        <div class="prompt">
+          <p class="prompt-k"><span class="dot-l"></span>Instruction</p>
+          <p class="prompt-text"><span id="promptText"></span><span class="caret"></span></p>
+          <p class="prompt-meta"><span>ALV generates</span><i>→</i><span>whole-body tracker executes</span><i>→</i><span>physical G1, 1×</span></p>
+        </div>
+        <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose a prompt"></div>
+      </div>
+      <div class="console-screen">
+        <video id="laVideo" muted playsinline preload="metadata"></video>
+        <div class="screen-bar"><span id="laBar"></span></div>
+        <span class="screen-badge">1×</span>
+      </div>
+    </div>
+
+    <div class="results-head">
+      <h3 class="title-m reveal">Aligned with language. Reliable in execution.</h3>
+      <p class="sub reveal">Generated motion is scored for alignment and instruction following, then executed by a whole-body tracker in MuJoCo under random pushes.</p>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-card reveal">
+        <p class="res-h">Language alignment survives the executable bottleneck</p>
+        <p class="res-k">Noitom test · text–motion retrieval</p>
+        <div class="kv">
+          <div><p class="kv-n" data-count="90.4" data-dec="1">90.4</p><p class="kv-l">R@3 ↑</p></div>
+          <div><p class="kv-n" data-count="0.088" data-dec="3">0.088</p><p class="kv-l">FID ↓</p></div>
+        </div>
+        <div class="hbars">
+          <div class="hb is-ours"><span class="hb-l">ALV</span><span class="hb-t"><i style="--w:90.4"></i></span><span class="hb-v">90.4</span></div>
+          <div class="hb"><span class="hb-l">Kimodo-G1</span><span class="hb-t"><i style="--w:82.2"></i></span><span class="hb-v">82.2</span></div>
+          <div class="hb"><span class="hb-l">ARDY-G1</span><span class="hb-t"><i style="--w:70.3"></i></span><span class="hb-v">70.3</span></div>
+          <div class="hb"><span class="hb-l">OMG-500M</span><span class="hb-t"><i style="--w:41.7"></i></span><span class="hb-v">41.7</span></div>
+          <div class="hb"><span class="hb-l">TextOp</span><span class="hb-t"><i style="--w:31.2"></i></span><span class="hb-v">31.2</span></div>
+        </div>
+        <p class="res-note">R@3; ground-truth motion scores 97.4. The advantage also holds under OMG's independent evaluator (R@3 85.0, FID 0.157).</p>
+      </div>
+
+      <div class="res-card reveal">
+        <p class="res-h">Language control extends to motion details</p>
+        <p class="res-k">Sealed rule-checked suite · unseen requests</p>
+        <div class="kv">
+          <div><p class="kv-n" data-count="63.4" data-dec="1">63.4</p><p class="kv-l">primary score ↑</p></div>
+          <div><p class="kv-n" data-count="68.0" data-dec="1">68.0</p><p class="kv-l">left–right control ↑</p></div>
+        </div>
+        <div class="hbars">
+          <div class="hb is-ours"><span class="hb-l">ALV</span><span class="hb-t"><i style="--w:63.4"></i></span><span class="hb-v">63.4</span></div>
+          <div class="hb"><span class="hb-l">Kimodo-G1</span><span class="hb-t"><i style="--w:57.7"></i></span><span class="hb-v">57.7</span></div>
+          <div class="hb"><span class="hb-l">ARDY-G1</span><span class="hb-t"><i style="--w:46.5"></i></span><span class="hb-v">46.5</span></div>
+          <div class="hb"><span class="hb-l">OMG-500M</span><span class="hb-t"><i style="--w:26.2"></i></span><span class="hb-v">26.2</span></div>
+          <div class="hb"><span class="hb-l">TextOp</span><span class="hb-t"><i style="--w:11.6"></i></span><span class="hb-v">11.6</span></div>
+        </div>
+        <p class="res-note">Primary score averages gesture, laterality and order success, checked by rules on the generated G1 motion. Gains over ARDY, OMG and TextOp are statistically significant.</p>
+      </div>
+
+      <div class="res-card reveal">
+        <p class="res-h">The strongest gains appear after execution</p>
+        <p class="res-k">Max fall rate (%) · 5× open loop · 100 N pushes</p>
+        <div class="kv">
+          <div><p class="kv-n" data-count="0" data-dec="1">0.0</p><p class="kv-l">% falls · ALV</p></div>
+          <div><p class="kv-n" data-count="98.8" data-dec="1">98.8</p><p class="kv-l">% success · 5× open loop</p></div>
+        </div>
+        <div class="hbars">
+          <div class="hb is-ours"><span class="hb-l">ALV</span><span class="hb-t"><i style="--w:0.6"></i></span><span class="hb-v">0.0</span></div>
+          <div class="hb"><span class="hb-l">ARDY-G1</span><span class="hb-t"><i style="--w:3.48"></i></span><span class="hb-v">2.2</span></div>
+          <div class="hb"><span class="hb-l">TextOp</span><span class="hb-t"><i style="--w:9.18"></i></span><span class="hb-v">5.8</span></div>
+          <div class="hb"><span class="hb-l">OMG-500M</span><span class="hb-t"><i style="--w:14.6"></i></span><span class="hb-v">9.2</span></div>
+          <div class="hb"><span class="hb-l">Kimodo-G1</span><span class="hb-t"><i style="--w:100"></i></span><span class="hb-v">63.2</span></div>
+        </div>
+        <p class="res-note">Worst case over Noitom, OMG and ReactiveBFM requests, with near-reference smoothness. Under 300 N pushes, ALV still completes at least 95.6% of episodes across two trackers and three test sets.</p>
+      </div>
+
+      <div class="res-card reveal">
+        <p class="res-h">Executability transfers across trackers</p>
+        <p class="res-k">Success (%) · 5× duration · 100 N pushes</p>
+        <div class="trackers">
+          <div class="trk"><p class="trk-n">Humanoid-GPT</p><p class="trk-v">98.4<span>–</span>100</p></div>
+          <div class="trk"><p class="trk-n">SONIC</p><p class="trk-v">98.9<span>–</span>99.8</p></div>
+          <div class="trk"><p class="trk-n">ScaleBFM</p><p class="trk-v">99.4<span>–</span>99.7</p></div>
+        </div>
+        <p class="res-note">Range across Noitom, OMG and ReactiveBFM requests, open loop and with closed-loop replanning. At 1×, ALV succeeds in 99.1–100% of episodes with every tracker. The learned prior is usable beyond a single tracking system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ STREAMING -->
+<section class="chapter" id="streaming" data-stage="l">
+  <div class="wrap">
+    <div class="chapter-head">
+      <p class="chapter-num reveal">02<span>+</span></p>
+      <div>
+        <p class="eyebrow reveal">Streaming · interactive control</p>
+        <h2 class="display-s reveal">Change your mind<br>mid-motion.</h2>
+        <p class="lede reveal">Changing intent is different from generating another clip: a new instruction has to be reconciled with motion already committed to execution. At deployment, each predicted chunk is a revisable plan. Every 0.56 s, ALV predicts a 3.2 s window from the updated instruction and robot state, keeps 0.96 s of committed motion and regenerates the rest while the robot keeps moving. Transition-aware post-training teaches the same network to turn between behaviors, without adding parameters.</p>
+      </div>
+    </div>
+
+    <div class="stream reveal" id="stream">
+      <div class="stream-screen">
+        <video id="streamVideo" muted playsinline preload="metadata" poster="assets/img/stream_poster.jpg">
+          <source src="assets/video/stream.mp4" type="video/mp4">
+        </video>
+        <span class="screen-badge">1× · physical G1</span>
+        <button class="stream-play" id="streamPlay" aria-label="Play or pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M7 4.6v10.8l8.6-5.4z" fill="currentColor"/><path class="i-pause" d="M6 4.5h3v11H6zM11 4.5h3v11h-3z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="stream-rail">
+        <p class="rail-k">Instruction stream</p>
+        <button class="cmd" data-t="0" style="--ic:var(--i0)"><span class="cmd-t">0.0 s</span><span class="cmd-x">“a person waves both arms in front of them.”</span></button>
+        <button class="cmd" data-t="6.5" style="--ic:var(--i1)"><span class="cmd-t">6.5 s</span><span class="cmd-x">“A person runs forward.”</span></button>
+        <button class="cmd" data-t="12.0" style="--ic:var(--i2)"><span class="cmd-t">12.0 s</span><span class="cmd-x">“a person does a hip-hop dance and performs the smurf move with smooth arm movements.”</span></button>
+      </div>
+
+      <div class="plan" id="plan">
+        <div class="plan-head">
+          <p class="rail-k">Rolling motion plans</p>
+          <p class="plan-sub">Each replan predicts a 3.2 s window, keeps the first 0.96 s already committed and regenerates the rest. New plans arrive every 0.56 s. Schematic with the paper's planning parameters, synced to the video. Click a frame or the timeline to jump.</p>
+        </div>
+        <div class="plan-frames" id="planFrames"></div>
+        <canvas id="planCanvas" aria-label="Rolling motion plans synced with the video"></canvas>
+        <div class="plan-foot">
+          <p class="plan-legend">
+            <span><i class="lg-exec"></i>executed</span>
+            <span><i class="lg-comm"></i>committed (kept)</span>
+            <span><i class="lg-new"></i>regenerated</span>
+            <span><i class="lg-sup"></i>superseded</span>
+            <span><i class="lg-sw"></i>instruction change</span>
+          </p>
+          <button class="pill pill-ghost" data-zoom="assets/img/fig3_stream.webp">Paper figure</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-card res-wide reveal">
+        <p class="res-h">Streaming post-training teaches motion transitions</p>
+        <p class="res-k">SwitchBench · rule success (%) on executed motion 0.56–4 s after each switch</p>
+        <div class="vbars">
+          <div class="vb"><span class="vb-v">23.9</span><i style="--h:23.9"></i><span class="vb-l">TextOp</span></div>
+          <div class="vb"><span class="vb-v">25.1</span><i style="--h:25.1"></i><span class="vb-l">ARDY-G1</span></div>
+          <div class="vb is-ours-soft"><span class="vb-v">26.6</span><i style="--h:26.6"></i><span class="vb-l">ALV-L<small>single instruction</small></span></div>
+          <div class="vb is-ours"><span class="vb-v">40.0</span><i style="--h:40"></i><span class="vb-l">ALV-L-S<small>streaming</small></span></div>
+          <div class="vb is-ours"><span class="vb-v">48.8</span><i style="--h:48.8"></i><span class="vb-l">ALV-L-S<small>interrupt schedule</small></span></div>
+          <div class="vb is-gt"><span class="vb-v">88.6</span><i style="--h:88.6"></i><span class="vb-l">GT ceiling</span></div>
+        </div>
+        <p class="res-note">Periodic requests unless noted; under the interrupt schedule, ALV-L scores 35.8. With periodic requests, ALV-L-S also raises R@3 from 40.4 to 53.6 and lowers old-command residue from 34.4 to 26.6. By 4 s after a switch, 82.7% of its transitions have turned, compared with 60.8% for ALV-L.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ VISION -->
+<section class="chapter tint-v" id="vision" data-stage="v">
+  <div class="wrap">
+    <div class="chapter-head">
+      <p class="chapter-num reveal">03</p>
+      <div>
+        <p class="eyebrow reveal">Vision · where to act</p>
+        <h2 class="display-s reveal">Grounding motion<br>in the scene.</h2>
+        <p class="lede reveal">The final stage brings visual grounding to a policy that already produces executable, instruction-responsive motion. The Qwen3-VL-based backbone sees head and wrist images together with language, and the action-generating trunk starts from the Language stage. Scarce demonstrations then teach the policy how to apply its motion prior in a scene, instead of learning whole-body behavior from scratch.</p>
+      </div>
+    </div>
+
+    <div class="tasks reveal" id="tasks">
+      <div class="tasks-bar">
+        <p><span class="live"></span>Physical G1 · head and wrist images, proprioception and one instruction · post-trained on 11.1 h of teleoperation · 1×</p>
+        <button class="pill pill-ghost" id="tasksSync">Restart together</button>
+      </div>
+      <div class="tasks-grid">
+        <figure class="task"><video class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/tasks/throw.jpg"><source src="assets/video/tasks/throw.mp4" type="video/mp4"></video><figcaption><span>01</span>“throw the rubbish into the box”</figcaption></figure>
+        <figure class="task"><video class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/tasks/chair.jpg"><source src="assets/video/tasks/chair.mp4" type="video/mp4"></video><figcaption><span>02</span>“pull the chair”</figcaption></figure>
+        <figure class="task"><video class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/tasks/curtain.jpg"><source src="assets/video/tasks/curtain.mp4" type="video/mp4"></video><figcaption><span>03</span>“pull the curtain”</figcaption></figure>
+        <figure class="task"><video class="autoplay" muted loop playsinline preload="metadata" poster="assets/video/tasks/wardrobe.jpg"><source src="assets/video/tasks/wardrobe.mp4" type="video/mp4"></video><figcaption><span>04</span>“open the wardrobe and take the clothes”</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="results-head">
+      <h3 class="title-m reveal">A motion prior learned without images enhances VLA training.</h3>
+      <p class="sub reveal">Identical VLM backbone, data and recipe. Only the action model's initialization changes: random, or ALV.</p>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-card res-wide reveal">
+        <div class="res-top">
+          <p class="res-k">HumanoidArena · success (%) per task, executed by SONIC</p>
+          <p class="legend"><span class="lg-rand"></span>Random init. <span class="lg-alv"></span>ALV init.</p>
+        </div>
+        <div class="dumb" id="haChart"></div>
+        <div class="kv kv-row">
+          <div><p class="kv-n"><span data-count="79.0" data-dec="1">79.0</span></p><p class="kv-l">overall · random init. 62.4</p></div>
+          <div><p class="kv-n">+<span data-count="16.7" data-dec="1">16.7</span></p><p class="kv-l">points overall</p></div>
+          <div><p class="kv-n"><span data-count="3.8" data-dec="1">3.8</span></p><p class="kv-l">average fall rate · random init. 5.5</p></div>
+        </div>
+        <p class="res-note">One policy per task; final checkpoints, no selection. The gains extend across all seven tasks, and ALV achieves first-class performance among community baselines: of the leaderboard entries compared, only WB-WAM scores higher overall (81.9).</p>
+      </div>
+
+      <div class="res-card res-wide reveal">
+        <div class="res-top">
+          <p class="res-k">SIMPLE · successful episodes per task across L0, L1, L2 and Hard (of 40)</p>
+          <p class="legend"><span class="lg-rand"></span>Random init. <span class="lg-alv"></span>ALV init.</p>
+        </div>
+        <div class="dumb" id="simpleChart"></div>
+        <div class="kv kv-row">
+          <div><p class="kv-n"><span data-count="239" data-dec="0">239</span><small>/360</small></p><p class="kv-l">episodes · 66.4%</p></div>
+          <div><p class="kv-n"><span data-count="165" data-dec="0">165</span><small>/360</small></p><p class="kv-l">random init. · 45.8%</p></div>
+          <div><p class="kv-n">+<span data-count="74" data-dec="0">74</span></p><p class="kv-l">successful episodes</p></div>
+        </div>
+        <p class="res-note">Nine tasks on a simulated G1 from SIMPLE's public demonstrations, seven teleoperated and two motion-planned, with ten episodes per task at each level. Over L0–L2, ALV completes 95/150 episodes on the five core tasks and 97/120 on the four additional tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SIM GALLERY -->
+<section class="night" id="gallery" data-stage="l">
+  <div class="wrap">
+    <div class="night-head">
+      <p class="eyebrow reveal">More rollouts</p>
+      <h2 class="display-s reveal">One sentence, one motion.</h2>
+      <p class="lede reveal">Whole-body motion streamed from ALV and executed by a whole-body tracker in MuJoCo, through the same pipeline used on the physical robot.</p>
+    </div>
+    <div class="sims" id="sims"></div>
+  </div>
+</section>
+
+<!-- ============================================================ FILM -->
+<section class="night film" id="film">
+  <div class="wrap">
+    <div class="night-head center">
+      <p class="eyebrow reveal">The film</p>
+      <h2 class="display-s reveal">ALV, in three minutes.</h2>
+    </div>
+    <button class="film-card reveal" data-film aria-label="Play the film">
+      <img src="assets/img/film_poster.jpg" alt="" loading="lazy" width="1920" height="1080">
+      <span class="film-play"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.6v10.8l8.6-5.4z" fill="currentColor"/></svg></i>Play the film<small>3:10</small></span>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================ CONCLUSION -->
+<section class="closing wrap narrow center">
+  <p class="eyebrow reveal">Conclusion</p>
+  <p class="closing-quote reveal">For humanoids, physical executability is not merely a constraint on generated actions, but <span class="grad-text">a foundation upon which higher-level intelligence can be built.</span></p>
+  <p class="lede reveal">By learning motion first and progressively grounding it in language and vision, ALV offers a promising path toward scalable and reliable whole-body intelligence. Complex, multi-step instruction following remains an open challenge.</p>
+</section>
+
+<!-- ============================================================ BIBTEX -->
+<section class="bib wrap" id="bibtex">
+  <p class="eyebrow reveal">Citation</p>
+  <h2 class="display-s reveal">BibTeX</h2>
+  <div class="bib-card reveal">
+    <button class="pill pill-ghost bib-copy" id="bibCopy">Copy</button>
+<pre id="bibText">@article{cao2026alv,
+  title   = {ALV: Advancing Whole-Body Intelligence in Reverse,
+             from Action to Language to Vision},
+  author  = {Cao, Zhuo and Zhang, Yingsheng and Qi, Zekun and
+             Chen, Xuchuan and Li, Zekai and Liu, Dairu and
+             Yu, Ruixi and Niu, Luyang and Wang, He and Yi, Li},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-mark"><b class="ca">A</b><b class="cl">L</b><b class="cv">V</b><span>Whole-body intelligence, built from the body up.</span></p>
+    <p class="foot-c">© 2026 Tsinghua University · Peking University · Galbot</p>
+  </div>
+</footer>
+
+<!-- ============================================================ OVERLAYS -->
+<div class="modal" id="filmModal" role="dialog" aria-modal="true" aria-label="ALV film" hidden>
+  <button class="modal-x" data-close aria-label="Close">×</button>
+  <div class="modal-body">
+    <video id="filmVideo" controls playsinline preload="none" poster="assets/img/film_poster.jpg">
+      <source src="assets/video/film.mp4" type="video/mp4">
+      <track kind="captions" src="assets/video/film.en.vtt" srclang="en" label="English">
+    </video>
+  </div>
+</div>
+<div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Figure" hidden>
+  <button class="modal-x" data-close aria-label="Close">×</button>
+  <div class="modal-body zoom-body"><img id="zoomImg" alt=""></div>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
