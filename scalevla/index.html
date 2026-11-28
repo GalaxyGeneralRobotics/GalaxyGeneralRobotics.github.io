@@ -360,7 +360,7 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--faint); text-align:
         <button data-v="OOD_fail">OOD · failure</button>
       </div>
     </div>
-    <div class="vid"><video id="trial" muted loop playsinline autoplay preload="metadata"></video><span class="tag speed">4×</span></div>
+    <div class="vid"><video id="trial" muted loop playsinline preload="none"></video><span class="tag speed">4×</span></div>
     <div class="cams"><span>Head camera</span><span>Left wrist</span><span>Right wrist</span></div>
   </div>
 </section>
@@ -440,7 +440,8 @@ const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const v = e.target;
     if (e.isIntersecting) {
-      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      v.dataset.seen = "1";
+      if (v.dataset.src && v.getAttribute("src") !== v.dataset.src) v.src = v.dataset.src;
       v.play().catch(() => {});
     } else v.pause();
   }
@@ -470,11 +471,14 @@ function showTrial() {
   const t = TRIALS[state.model][state.cat];
   const [split, outcome] = state.cat.split("_");
   const stem = `media/real/cat_${state.model}_${split}_${outcome}_${t}`;
-  trial.poster = stem + ".jpg"; trial.src = stem + ".mp4"; trial.play().catch(() => {});
+  trial.poster = stem + ".jpg"; trial.dataset.src = stem + ".mp4";
+  // Load the clip only once the player has been on screen.
+  if (trial.dataset.seen) { trial.src = trial.dataset.src; trial.play().catch(() => {}); }
 }
 seg("model", (b) => { state.model = b.dataset.v; showTrial(); });
 seg("cat", (b) => { state.cat = b.dataset.v; showTrial(); });
 showTrial();
+io.observe(trial);
 </script>
 </body>
 </html>

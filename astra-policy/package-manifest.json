@@ -1,8 +1,8 @@
 {
   "createdAt": "2026-09-23T15:58:25.307761+00:00",
   "description": "Built bilingual report, complete source and referenced website media. Manifest excludes itself.",
-  "totalFiles": 993,
-  "totalBytes": 852546829,
+  "totalFiles": 992,
+  "totalBytes": 852538480,
   "files": [
     {
       "path": ".gitattributes",
@@ -121,8 +121,8 @@
     },
     {
       "path": "_source/app/src/data/dexterous.js",
-      "bytes": 4537,
-      "sha256": "9d51ee6ea58dc8e117fb5e2c77a6b99043df3672313c87060fcf47bf2adbfdfb"
+      "bytes": 1884,
+      "sha256": "ae957eeac88683f27a4c19df3619228b9c3041d4b52a7fdd497b8abe3cd8e457"
     },
     {
       "path": "_source/app/src/data/domain-overviews.js",
@@ -138,11 +138,6 @@
       "path": "_source/app/src/data/evidence/dex-s0-media.json",
       "bytes": 9237,
       "sha256": "352689d2ac872bf966bbf64e822c2d5c13260aa535e50bd1504f6dd39792de53"
-    },
-    {
-      "path": "_source/app/src/data/evidence/dexterous-media.json",
-      "bytes": 1807,
-      "sha256": "955f781070147636c03947e9a34b6a294ba059be800eb80e88f36b864b9dd22d"
     },
     {
       "path": "_source/app/src/data/evidence/dexterous-s1-0920.json",
@@ -326,8 +321,8 @@
     },
     {
       "path": "_source/app/src/domains/DexterousS0.jsx",
-      "bytes": 19517,
-      "sha256": "724a3378585b057c443547830e902b83ae3b421c9912e7425a1ee374cc9b7455"
+      "bytes": 19457,
+      "sha256": "c467c0948c02a6efc836f009f092253b43095cdd7e3b943db9e92d996bf3c1b6"
     },
     {
       "path": "_source/app/src/domains/Humanoid.jsx",
@@ -697,7 +692,7 @@
     {
       "path": "index.html",
       "bytes": 897,
-      "sha256": "b0c169c2d1c764d9ee896a1f06fc764346b47658d63554e58883be7c89ad4075"
+      "sha256": "63aade44701094e50eed868afde432a1e1e4eaa7221261340a724969311c0099"
     },
     {
       "path": "joint-data/clutter.csv",
@@ -4625,9 +4620,9 @@
       "sha256": "bf0c937df8b63918c19fd1eb5f5204ca2da6796e766afdecd0b012e89cc927a8"
     },
     {
-      "path": "report-assets/GalleryPage-CYEXiKKK.js",
+      "path": "report-assets/GalleryPage-_r6NbIR1.js",
       "bytes": 250372,
-      "sha256": "8d1959b31db31815bb4929caadc698c9e8e38607cdf6ae8b21f580e0325a862a"
+      "sha256": "1b7d5815c224503c6f0daf92ba760faf3e9180c66f614b5e69d192161192c742"
     },
     {
       "path": "report-assets/galbot-logo-CcmptP_L.png",
@@ -4635,9 +4630,9 @@
       "sha256": "760f9afbd645287eae72e67665b8e290f137ed7032c4171be071aa8e559fa9ba"
     },
     {
-      "path": "report-assets/index-DPjCX1_x.js",
-      "bytes": 631254,
-      "sha256": "60aad737fb220e1ab06e226f1d57e4a8212df565841fd8e7dcbec01c8fbd6406"
+      "path": "report-assets/index-CLrZkrJy.js",
+      "bytes": 627425,
+      "sha256": "0590469ccfb5f91070594972a3097be366a773f785528469a32b8c16b6e3e47e"
     },
     {
       "path": "report-assets/index-lLS7x3m7.css",

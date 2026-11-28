@@ -66,8 +66,8 @@
         </div>
         <div class="features">
           <article class="feature">
-            <video controls playsinline muted loop autoplay preload="metadata" poster="assets/posters/latent.jpg" title="LATENT">
-              <source src="https://zzk273.github.io/LATENT/static/videos/teaser.mp4" type="video/mp4" />
+            <video controls playsinline muted loop preload="none" data-autoplay poster="assets/posters/latent.jpg" title="LATENT">
+              <source src="assets/videos/latent.mp4" type="video/mp4" />
             </video>
             <div class="body">
               <p class="kicker">IROS 2026</p>
@@ -84,8 +84,8 @@
             </div>
           </article>
           <article class="feature">
-            <video controls playsinline muted loop autoplay preload="metadata" poster="assets/posters/humanoid-gpt.jpg" title="Humanoid-GPT">
-              <source src="https://qizekun.github.io/Humanoid-GPT/videos/home.mp4" type="video/mp4" />
+            <video controls playsinline muted loop preload="none" data-autoplay poster="assets/posters/humanoid-gpt.jpg" title="Humanoid-GPT">
+              <source src="assets/videos/humanoid-gpt.mp4" type="video/mp4" />
             </video>
             <div class="body">
               <p class="kicker">CVPR 2026</p>
@@ -102,8 +102,8 @@
             </div>
           </article>
           <article class="feature">
-            <video controls playsinline muted loop autoplay preload="metadata" poster="assets/posters/opentrack.jpg" title="Any2Track">
-              <source src="https://zzk273.github.io/Any2Track/static/videos/any2track_480p.mp4" type="video/mp4" />
+            <video controls playsinline muted loop preload="none" data-autoplay poster="assets/posters/opentrack.jpg" title="Any2Track">
+              <source src="assets/videos/any2track.mp4" type="video/mp4" />
             </video>
             <div class="body">
               <p class="kicker">ICRA 2026</p>
@@ -448,6 +448,26 @@
         });
       });
       sync();
+    })();
+
+    // Highlight videos load nothing until they are on screen, then play muted
+    // and pause again when scrolled away. Reduced-motion visitors start them by hand.
+    (function () {
+      var videos = document.querySelectorAll("video[data-autoplay]");
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (entry.isIntersecting) {
+            var played = video.play();
+            if (played && played.catch) played.catch(function () {});
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.4 });
+      videos.forEach(function (video) { io.observe(video); });
     })();
   </script>
 </body>
