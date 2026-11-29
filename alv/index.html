@@ -535,50 +535,59 @@
 
     <div class="results-head">
       <h3 class="title-m reveal">A motion prior learned without images enhances VLA training.</h3>
-      <p class="sub reveal">Identical VLM backbone, data and recipe. Only the action model's initialization changes: random, or ALV.</p>
+      <p class="sub reveal">Leaderboards on two whole-body humanoid benchmarks. For ALV and random initialization, the VLM backbone, data and recipe are identical; only the action model's initialization changes.</p>
     </div>
 
     <div class="res-grid">
-      <div class="res-card res-wide reveal">
-        <div class="res-top">
-          <p class="res-k">HumanoidArena · success (%) per task, executed by SONIC</p>
-          <p class="legend"><span class="lg-rand"></span>Random init. <span class="lg-alv"></span>ALV init.</p>
+      <div class="res-card res-wide board reveal" id="haBoard">
+        <div class="board-head">
+          <div>
+            <p class="res-h">HumanoidArena leaderboard</p>
+            <p class="res-k">Success (%) · one policy per task · executed by SONIC</p>
+          </div>
+          <div class="seg-tabs" role="tablist" aria-label="HumanoidArena metric">
+            <button role="tab" data-m="overall">Overall</button>
+            <button role="tab" data-m="hoi">Object interaction</button>
+            <button role="tab" data-m="hsi">Scene interaction</button>
+            <button role="tab" data-m="afr">Fall rate ↓</button>
+            <button role="tab" data-m="gain">vs. random init.</button>
+          </div>
         </div>
-        <div class="dumb" id="haChart"></div>
+        <div class="lb" aria-live="polite"></div>
+        <div class="dumb" id="haChart" hidden></div>
+        <p class="lb-legend"><span class="lg-o"></span>ALV init. <span class="lg-r"></span>Random init., same recipe <span class="lg-b"></span>Leaderboard entry</p>
         <div class="kv kv-row">
           <div><p class="kv-n"><span data-count="79.0" data-dec="1">79.0</span></p><p class="kv-l">overall · random init. 62.4</p></div>
-          <div><p class="kv-n">+<span data-count="16.7" data-dec="1">16.7</span></p><p class="kv-l">points overall</p></div>
-          <div><p class="kv-n"><span data-count="3.8" data-dec="1">3.8</span></p><p class="kv-l">average fall rate · random init. 5.5</p></div>
+          <div><p class="kv-n">+<span data-count="16.7" data-dec="1">16.7</span></p><p class="kv-l">points over random init.</p></div>
+          <div><p class="kv-n"><span data-count="3.8" data-dec="1">3.8</span></p><p class="kv-l">lowest reported average fall rate</p></div>
         </div>
-        <p class="res-note">One policy per task; final checkpoints, no selection. The gains extend across all seven tasks, and ALV achieves first-class performance among community baselines: of the leaderboard entries compared, only WB-WAM scores higher overall (81.9).</p>
+        <p class="res-note">Leaderboard entries are copied from the official HumanoidArena leaderboard (SONIC entries); entries without a reported value are omitted from that view. Object interaction averages Football, DoubleDesk and Pick &amp; place box; scene interaction averages OpenDoor, SitSofa, Boxing and VisNavi; overall is the mean over the seven tasks. ALV and random initialization: final checkpoints, no selection.</p>
       </div>
 
-      <div class="res-card res-wide reveal">
-        <div class="res-top">
-          <p class="res-k">SIMPLE · successful episodes per task across L0, L1, L2 and Hard (of 40)</p>
-          <p class="legend"><span class="lg-rand"></span>Random init. <span class="lg-alv"></span>ALV init.</p>
+      <div class="res-card res-wide board reveal" id="simpleBoard">
+        <div class="board-head">
+          <div>
+            <p class="res-h">SIMPLE leaderboard</p>
+            <p class="res-k">Nine tasks on a simulated G1 · ten episodes per task and level</p>
+          </div>
+          <div class="seg-tabs" role="tablist" aria-label="SIMPLE metric">
+            <button role="tab" data-m="all">All levels incl. Hard</button>
+            <button role="tab" data-m="core">Core tasks</button>
+            <button role="tab" data-m="add">Additional tasks</button>
+            <button role="tab" data-m="gain">vs. random init.</button>
+          </div>
         </div>
-        <div class="dumb" id="simpleChart"></div>
+        <div class="lb" aria-live="polite"></div>
+        <div class="dumb" id="simpleChart" hidden></div>
+        <p class="lb-legend"><span class="lg-o"></span>ALV init. <span class="lg-r"></span>Random init., same recipe <span class="lg-b"></span>Reported entry</p>
         <div class="kv kv-row">
           <div><p class="kv-n"><span data-count="239" data-dec="0">239</span><small>/360</small></p><p class="kv-l">episodes · 66.4%</p></div>
-          <div><p class="kv-n"><span data-count="165" data-dec="0">165</span><small>/360</small></p><p class="kv-l">random init. · 45.8%</p></div>
-          <div><p class="kv-n">+<span data-count="74" data-dec="0">74</span></p><p class="kv-l">successful episodes</p></div>
+          <div><p class="kv-n">+<span data-count="74" data-dec="0">74</span></p><p class="kv-l">successful episodes over random init.</p></div>
+          <div><p class="kv-n"><span data-count="80.8" data-dec="1">80.8</span></p><p class="kv-l">additional tasks, L0–L2 mean</p></div>
         </div>
-        <p class="res-note">Nine tasks on a simulated G1 from SIMPLE's public demonstrations, seven teleoperated and two motion-planned, with ten episodes per task at each level. Over L0–L2, ALV completes 95/150 episodes on the five core tasks and 97/120 on the four additional tasks.</p>
+        <p class="res-note">All levels: successful episodes out of 360 over L0, L1, L2 and Hard. Core and additional tasks: mean success rate (%) over L0–L2; means require all tasks in the group. Five core tasks: X-move pick, Bend pick, Handover, Pick between tables and Tabletop grasp. Four additional tasks: Close door, Open oven, Open faucet and Hug container. For methods marked †, the additional tasks use Chen et al.'s evaluation. The latent foresight policy receives demonstration subgoals, λ<sub>0</sub> uses task-specific configurations, and StarVLA uses its instruction-aligned X-move pick evaluation.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============================================================ SIM GALLERY -->
-<section class="night" id="gallery" data-stage="l">
-  <div class="wrap">
-    <div class="night-head">
-      <p class="eyebrow reveal">More rollouts</p>
-      <h2 class="display-s reveal">One sentence, one motion.</h2>
-      <p class="lede reveal">Whole-body motion streamed from ALV and executed by a whole-body tracker in MuJoCo, through the same pipeline used on the physical robot.</p>
-    </div>
-    <div class="sims" id="sims"></div>
   </div>
 </section>
 

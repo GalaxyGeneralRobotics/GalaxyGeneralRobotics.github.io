@@ -694,30 +694,94 @@
     ["Four additional tasks", [["Close door", 30, 40], ["Open oven", 21, 33], ["Open faucet", 12, 18], ["Hug container", 20, 29]]],
   ], 40, 0);
 
-  /* ------------------------------------------------------------ simulation gallery */
-  const SIMS = [
-    ["F01", "Full body", "a person does jumping jacks."],
-    ["M05", "Martial arts", "a person runs forward and then does a karate kick with their right foot."],
-    ["D05", "Dance", "a person performs salsa dance steps from side to side and sways their arms in front of their body."],
-    ["F03", "Full body", "a person spins around in circles with their arms outstretched."],
-    ["N04", "Dance", "a person shakes their hips and arms in a dance-like motion."],
-    ["R01", "Running", "a person jogs in place, lifting their knees high while facing forward."],
-    ["D02", "Dance", "a person performs hip hop rooftop slide moves with lateral movements."],
-    ["N11", "Martial arts", "a person kicks with their right foot while walking forward."],
-  ];
-  const sims = $("#sims");
-  if (sims) {
-    SIMS.forEach(([k, cat, p], i) => {
-      const f = document.createElement("figure");
-      f.className = "sim reveal";
-      f.style.transitionDelay = (i % 4) * 70 + "ms";
-      f.innerHTML = `<div class="sim-v"><video class="autoplay" muted loop playsinline preload="none" poster="assets/video/sim/${k}.jpg"><source src="assets/video/sim/${k}.mp4" type="video/mp4"></video></div>` +
-        `<figcaption><b>${cat} · simulation</b>“${p}”</figcaption>`;
-      sims.appendChild(f);
-      revealIO.observe(f);
-      playIO.observe($("video", f));
+  /* ------------------------------------------------------------ leaderboards: ranked bars with metric tabs */
+  // rows: [name, tag, kind ("ours" | "rand" | "ref"), {metric: value}]; metrics: {key: {max, dec, lower, unit}}
+  function leaderboard(root, rows, metrics, first) {
+    const lb = $(".lb", root), dumb = $(".dumb", root), tabs = $$(".seg-tabs button", root), RH = 34;
+    const els = rows.map(([name, tag, kind]) => {
+      const el = document.createElement("div");
+      el.className = "lb-row" + (kind === "ours" ? " is-ours" : kind === "rand" ? " is-rand" : "");
+      el.title = `${name.replace(/<[^>]+>/g, "")}${tag ? ` (${tag})` : ""}`;
+      el.innerHTML = `<span class="lb-rank"></span><span class="lb-name">${name}${tag ? `<small>${tag}</small>` : ""}</span>` +
+        `<span class="lb-t"><i></i></span><span class="lb-v"></span>`;
+      lb.appendChild(el);
+      return el;
     });
+    function show(m) {
+      tabs.forEach(b => { b.classList.toggle("on", b.dataset.m === m); b.setAttribute("aria-selected", b.dataset.m === m); });
+      const gain = m === "gain";
+      lb.hidden = gain;
+      if (dumb) dumb.hidden = !gain;
+      if (gain) return;
+      const M = metrics[m];
+      const better = (a, b) => (M.lower ? a < b : a > b);
+      const have = rows.map((r, i) => [i, r[3][m]]).filter(([, v]) => v != null);
+      have.sort((a, b) => (M.lower ? a[1] - b[1] : b[1] - a[1]));
+      const pos = new Map(have.map(([i], k) => [i, k]));
+      els.forEach((el, i) => {
+        const v = rows[i][3][m], k = pos.get(i);
+        if (k == null) {
+          el.classList.add("off");
+          el.style.setProperty("--y", `${have.length * RH}px`);
+          return;
+        }
+        el.classList.remove("off");
+        el.style.setProperty("--y", `${k * RH}px`);
+        el.style.setProperty("--w", Math.max(0.6, v / M.max * 100));
+        $(".lb-rank", el).textContent = 1 + have.filter(([, u]) => better(u, v)).length;
+        $(".lb-v", el).textContent = fmt(v, M.dec) + (M.unit || "");
+      });
+      lb.style.height = `${have.length * RH}px`;
+    }
+    tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.m)));
+    show(first);
   }
+
+  const haB = $("#haBoard");
+  if (haB) leaderboard(haB, [
+    ["ACT", "leaderboard", "ref", { afr: 8.6, hoi: 30.6, hsi: 60.4, overall: 47.6 }],
+    ["DP", "leaderboard", "ref", { afr: 8.3, hoi: 52.2, hsi: 65.8, overall: 60.0 }],
+    ["FM", "leaderboard", "ref", { afr: 5.7, hoi: 41.7, hsi: 48.3, overall: 45.5 }],
+    ["π<sub>0.5</sub>", "leaderboard", "ref", { afr: 5.2, hoi: 41.7, hsi: 58.3, overall: 51.2 }],
+    ["HuGe-OFT", "leaderboard", "ref", { hoi: 33.9, hsi: 69.2, overall: 54.1 }],
+    ["HuGe-π", "leaderboard", "ref", { hoi: 50.6, hsi: 75.8, overall: 65.0 }],
+    ["HuGe-GR00T", "leaderboard", "ref", { hoi: 56.1, hsi: 74.6, overall: 66.7 }],
+    ["WB-WAM", "leaderboard", "ref", { hoi: 73.9, hsi: 87.9, overall: 81.9 }],
+    ["Random init.", "same recipe", "rand", { afr: 5.5, hoi: 41.7, hsi: 77.9, overall: 62.4 }],
+    ["ALV init.", "ours", "ours", { afr: 3.8, hoi: 70.5, hsi: 85.4, overall: 79.0 }],
+  ], {
+    overall: { max: 100, dec: 1 }, hoi: { max: 100, dec: 1 }, hsi: { max: 100, dec: 1 },
+    afr: { max: 10, dec: 1, lower: true },
+  }, "overall");
+
+  const spB = $("#simpleBoard");
+  if (spB) leaderboard(spB, [
+    ["Ψ<sub>0</sub>", "SIMPLE release", "ref", { core: 84.0, add: 60.0 }],
+    ["DreamZero", "SIMPLE release", "ref", { core: 78.0 }],
+    ["ACT †", "SIMPLE release", "ref", { core: 75.3, add: 40.0 }],
+    ["OpenPI π<sub>0.5</sub> †", "SIMPLE release", "ref", { core: 61.3, add: 45.0 }],
+    ["GR00T N1.6", "SIMPLE release", "ref", { core: 52.7 }],
+    ["Diffusion Policy †", "SIMPLE release", "ref", { core: 46.7, add: 34.2 }],
+    ["EgoVLA †", "SIMPLE release", "ref", { core: 38.0, add: 36.7 }],
+    ["InternVLA-M1 †", "SIMPLE release", "ref", { core: 6.7, add: 18.3 }],
+    ["H-RDT", "SIMPLE release", "ref", { core: 2.7 }],
+    ["Holo-M", "per-task", "ref", { core: 92.0 }],
+    ["WholeBodyMem", "per-task", "ref", { core: 90.0, add: 79.2 }],
+    ["λ<sub>0</sub>", "per-task", "ref", { core: 91.3 }],
+    ["DiT4DiT", "per-task · Dong et al.", "ref", { core: 87.3 }],
+    ["Fast-WAM", "per-task · Dong et al.", "ref", { core: 48.0 }],
+    ["VLA-JEPA", "per-task · Dong et al.", "ref", { core: 46.7 }],
+    ["Action-conditioned latent foresight", "per-task · Dong et al.", "ref", { core: 94.7 }],
+    ["Holo-M", "multi-task", "ref", { core: 78.0 }],
+    ["Being-M0.7", "multi-task", "ref", { core: 79.3 }],
+    ["StarVLA QwenPI", "multi-task", "ref", { core: 81.3, add: 80.8 }],
+    ["Ψ<sub>0</sub>, per-task", "released checkpoint", "ref", { core: 91.3, add: 56.7, all: 245 }],
+    ["Ψ<sub>0</sub>, multi-task", "released checkpoint", "ref", { core: 37.3, add: 66.7, all: 167 }],
+    ["Random init.", "same recipe", "rand", { core: 40.0, add: 55.0, all: 165 }],
+    ["ALV init.", "ours", "ours", { core: 63.3, add: 80.8, all: 239 }],
+  ], {
+    all: { max: 360, dec: 0, unit: " / 360" }, core: { max: 100, dec: 1 }, add: { max: 100, dec: 1 },
+  }, "all");
 
   /* ------------------------------------------------------------ modals */
   let lastFocus = null;
