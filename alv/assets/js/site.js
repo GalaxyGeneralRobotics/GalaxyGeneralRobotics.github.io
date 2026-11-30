@@ -716,7 +716,9 @@
       const M = metrics[m];
       const better = (a, b) => (M.lower ? a < b : a > b);
       const have = rows.map((r, i) => [i, r[3][m]]).filter(([, v]) => v != null);
-      have.sort((a, b) => (M.lower ? a[1] - b[1] : b[1] - a[1]));
+      // ties: list ALV first (ranks stay shared)
+      const ours = i => (rows[i][2] === "ours" ? 0 : 1);
+      have.sort((a, b) => (M.lower ? a[1] - b[1] : b[1] - a[1]) || ours(a[0]) - ours(b[0]));
       const pos = new Map(have.map(([i], k) => [i, k]));
       els.forEach((el, i) => {
         const v = rows[i][3][m], k = pos.get(i);
