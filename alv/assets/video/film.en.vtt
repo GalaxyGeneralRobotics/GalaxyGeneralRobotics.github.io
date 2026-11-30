@@ -1,254 +1,249 @@
 WEBVTT
 
 1
-00:00:07.907 --> 00:00:08.969
+00:00:08.060 --> 00:00:08.660
 ALV.
 
 2
-00:00:09.009 --> 00:00:12.255
+00:00:08.700 --> 00:00:11.580
 Advancing whole-body intelligence, in reverse.
 
 3
-00:00:13.385 --> 00:00:15.930
-Vision-language-action models taught robot arms
+00:00:13.160 --> 00:00:15.660
+Start a humanoid VLA from ALV.
 
 4
-00:00:15.970 --> 00:00:18.982
-to manipulate, by learning from demonstrations.
+00:00:15.700 --> 00:00:17.600
+With the same data, it succeeds more often:
 
 5
-00:00:19.701 --> 00:00:21.303
-But a humanoid is different.
+00:00:17.640 --> 00:00:19.880
+16.7 points higher on HumanoidArena,
 
 6
-00:00:21.343 --> 00:00:22.871
-It has to move its whole body,
+00:00:19.920 --> 00:00:22.400
+and 74 more successes on SIMPLE.
 
 7
-00:00:22.911 --> 00:00:25.510
-and stay balanced while it does.
+00:00:24.500 --> 00:00:27.320
+Vision-language-action models taught robot arms
 
 8
-00:00:26.456 --> 00:00:28.598
-Whole-body demonstrations are scarce.
+00:00:27.360 --> 00:00:29.880
+to manipulate, by learning from demonstrations.
 
 9
-00:00:28.638 --> 00:00:31.077
-And a motion that only looks right can still make
+00:00:30.760 --> 00:00:32.640
+But a humanoid is different.
 
 10
-00:00:31.117 --> 00:00:32.466
-the robot fall.
+00:00:32.680 --> 00:00:34.160
+It has to move its whole body,
 
 11
-00:00:33.568 --> 00:00:35.435
-So instead of learning from vision down,
+00:00:34.200 --> 00:00:36.520
+and stay balanced while it does.
 
 12
-00:00:35.475 --> 00:00:37.269
-we build from the body up.
+00:00:37.600 --> 00:00:39.580
+Whole-body demonstrations are scarce.
 
 13
-00:00:38.618 --> 00:00:39.828
-The data points the way.
+00:00:39.620 --> 00:00:41.760
+And a motion that only looks right
 
 14
-00:00:39.868 --> 00:00:41.555
-Motion alone is abundant.
+00:00:41.800 --> 00:00:43.600
+can still make the robot fall.
 
 15
-00:00:41.595 --> 00:00:43.599
-Motion with language is rarer.
+00:00:44.990 --> 00:00:46.980
+So instead of learning from vision down,
 
 16
-00:00:43.639 --> 00:00:46.327
-Motion with vision is the scarcest of all.
+00:00:47.020 --> 00:00:48.400
+we build from the body up.
 
 17
-00:00:46.367 --> 00:00:48.371
-So ALV learns in that order.
+00:00:49.700 --> 00:00:51.220
+The data points the way.
 
 18
-00:00:48.411 --> 00:00:49.759
-First, how to move.
+00:00:51.260 --> 00:00:52.960
+Motion alone is abundant.
 
 19
-00:00:49.799 --> 00:00:50.680
-Then, what to do.
+00:00:53.060 --> 00:00:55.100
+Motion with language is rarer.
 
 20
-00:00:50.720 --> 00:00:52.568
-Finally, where to act.
+00:00:55.180 --> 00:00:57.480
+Motion with vision is the scarcest of all.
 
 21
-00:00:55.407 --> 00:00:56.766
-Stage one, Action.
+00:00:57.700 --> 00:00:59.760
+So ALV learns in that order.
 
 22
-00:00:56.806 --> 00:00:58.450
-We retarget human motion,
+00:01:00.000 --> 00:01:01.060
+First, how to move.
 
 23
-00:00:58.490 --> 00:01:00.420
-execute it with a whole-body tracker,
+00:01:01.100 --> 00:01:02.140
+Then, what to do.
 
 24
-00:01:00.460 --> 00:01:02.911
-and keep what the robot performs faithfully.
+00:01:02.180 --> 00:01:03.700
+Finally, where to act.
 
 25
-00:01:02.966 --> 00:01:05.913
-A four-stream tokenizer compresses it into a compact
+00:01:06.660 --> 00:01:08.160
+Stage one, Action.
 
 26
-00:01:05.953 --> 00:01:07.068
-vocabulary:
+00:01:08.200 --> 00:01:11.700
+We retarget human motion, execute it with a whole-body tracker,
 
 27
-00:01:07.108 --> 00:01:10.258
-root, lower body, upper body, and contact.
+00:01:11.740 --> 00:01:14.020
+and keep what the robot performs faithfully.
 
 28
-00:01:10.498 --> 00:01:12.068
-Stage two, Language.
+00:01:14.200 --> 00:01:18.340
+A four-stream tokenizer compresses it into a compact vocabulary:
 
 29
-00:01:12.108 --> 00:01:14.388
-A flow-matching transformer generates whole-body
+00:01:18.380 --> 00:01:21.320
+root, lower body, upper body, and contact.
 
 30
-00:01:14.428 --> 00:01:15.786
-motion from an instruction,
+00:01:21.720 --> 00:01:23.360
+Stage two, Language.
 
 31
-00:01:15.826 --> 00:01:18.630
-the robot's state, and what is already committed.
+00:01:23.420 --> 00:01:27.220
+A flow-matching transformer generates whole-body motion from an instruction,
 
 32
-00:01:18.670 --> 00:01:20.473
-Plans stay revisable:
+00:01:27.260 --> 00:01:29.700
+the robot's state, and what is already committed.
 
 33
-00:01:20.513 --> 00:01:23.005
-it replans as it moves, so when the instruction
+00:01:30.000 --> 00:01:31.760
+Plans stay revisable:
 
 34
-00:01:23.045 --> 00:01:25.485
-changes, the motion follows.
+00:01:31.800 --> 00:01:33.740
+it replans as it moves,
 
 35
-00:01:26.562 --> 00:01:28.556
-Here, on a real humanoid,
+00:01:33.780 --> 00:01:36.420
+so when the instruction changes, the motion follows.
 
 36
-00:01:28.596 --> 00:01:31.151
-every motion is generated from the text on screen,
+00:01:37.760 --> 00:01:40.060
+Here, on a real humanoid,
 
 37
-00:01:31.191 --> 00:01:33.610
-then executed by a whole-body tracker.
+00:01:40.120 --> 00:01:42.460
+every motion is generated from the text on screen,
 
 38
-00:01:33.667 --> 00:01:36.043
-Dancing, spinning, walking, waving.
+00:01:42.500 --> 00:01:44.620
+then executed by a whole-body tracker.
 
 39
-00:01:36.083 --> 00:01:38.576
-One policy, driven by language.
+00:01:44.940 --> 00:01:47.360
+Dancing, spinning, walking, waving.
 
 40
-00:01:41.918 --> 00:01:43.160
-And it is interactive.
+00:01:47.400 --> 00:01:49.600
+One policy, driven by language.
 
 41
-00:01:43.200 --> 00:01:45.204
-The instruction changes mid-motion:
+00:01:53.200 --> 00:01:54.520
+And it is interactive.
 
 42
-00:01:45.244 --> 00:01:48.446
-wave, run, then a hip-hop smurf dance,
+00:01:54.580 --> 00:01:56.680
+The instruction changes mid-motion:
 
 43
-00:01:48.486 --> 00:01:50.958
-and the robot flows from one into the next.
+00:01:56.720 --> 00:01:59.760
+wave, run, then a hip-hop smurf dance,
 
 44
-00:01:54.618 --> 00:01:56.548
-Each new plan keeps what is committed,
+00:01:59.800 --> 00:02:02.020
+and the robot flows from one into the next.
 
 45
-00:01:56.588 --> 00:01:58.997
-and regenerates only the future.
+00:02:05.720 --> 00:02:07.760
+Each new plan keeps what is committed,
 
 46
-00:02:04.285 --> 00:02:05.696
-Stage three, Vision.
+00:02:07.800 --> 00:02:10.040
+and regenerates only the future.
 
 47
-00:02:05.736 --> 00:02:08.016
-A vision-language model reads the head and wrist
+00:02:15.520 --> 00:02:17.060
+Stage three, Vision.
 
 48
-00:02:08.056 --> 00:02:10.325
-cameras, and the same motion trunk,
+00:02:17.100 --> 00:02:20.160
+A vision-language model reads the head and wrist cameras,
 
 49
-00:02:10.365 --> 00:02:11.745
-carried over from Language,
+00:02:20.200 --> 00:02:23.200
+and the same motion trunk, carried over from Language,
 
 50
-00:02:11.785 --> 00:02:14.361
-learns to act in real scenes from just eleven hours
+00:02:23.260 --> 00:02:26.880
+learns to act in real scenes from just eleven hours of teleoperation.
 
 51
-00:02:14.401 --> 00:02:15.835
-of teleoperation.
-
-52
-00:02:17.506 --> 00:02:19.267
+00:02:28.500 --> 00:02:30.660
 From its cameras and one instruction,
 
+52
+00:02:30.840 --> 00:02:35.040
+ALV completes household tasks on a real humanoid, in real time.
+
 53
-00:02:19.307 --> 00:02:22.582
-ALV completes household tasks on a real humanoid,
-
-54
-00:02:22.622 --> 00:02:23.919
-in real time.
-
-55
-00:02:46.385 --> 00:02:49.067
+00:02:57.620 --> 00:03:00.360
 Because ALV already knows how to move,
 
-56
-00:02:49.107 --> 00:02:50.688
+54
+00:03:00.400 --> 00:03:01.920
 demonstrations go further.
 
+55
+00:03:01.960 --> 00:03:03.800
+With the same VLM, data and recipe,
+
+56
+00:03:03.840 --> 00:03:07.700
+starting from ALV outperforms random initialization on all sixteen tasks,
+
 57
-00:02:50.728 --> 00:02:53.273
-Starting from it, held-out action loss is fifteen
+00:03:07.740 --> 00:03:10.560
+and on HumanoidArena, the robot falls less often.
 
 58
-00:02:53.313 --> 00:02:55.953
-to nineteen percent lower than the best baseline,
+00:03:14.200 --> 00:03:18.540
+Among published methods, ALV ranks second of nine on HumanoidArena.
 
 59
-00:02:55.993 --> 00:02:57.787
-on every task.
+00:03:18.580 --> 00:03:21.680
+On SIMPLE, it places sixth of eleven on the five core tasks,
 
 60
-00:02:57.845 --> 00:03:00.402
-And it stays lower, for the rest of training.
+00:03:21.720 --> 00:03:24.460
+and ties for first on the four additional tasks.
 
 61
-00:03:02.541 --> 00:03:03.634
-ALV.
+00:03:29.920 --> 00:03:32.240
+ALV. Action, Language, Vision.
 
 62
-00:03:03.674 --> 00:03:05.414
-Action, Language, Vision.
-
-63
-00:03:05.454 --> 00:03:08.170
+00:03:32.280 --> 00:03:34.800
 Whole-body intelligence, built from the body up.
-
