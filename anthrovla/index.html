@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnthroVLA: Towards Human-Like Whole-Body Intelligence</title>
+<meta name="description" content="A humanoid loco-manipulation system that plans where the hands and feet go, lets a human-motion tracker move the rest, and never pauses between action chunks.">
+<link rel="canonical" href="https://galaxygeneralrobotics.github.io/anthrovla/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://galaxygeneralrobotics.github.io/anthrovla/">
+<meta property="og:title" content="AnthroVLA: Towards Human-Like Whole-Body Intelligence">
+<meta property="og:description" content="Replay real Unitree G1 logs in your browser, chunk by chunk.">
+<meta property="og:image" content="https://galaxygeneralrobotics.github.io/anthrovla/assets/img/og.jpg">
+<meta name="theme-color" content="#0f0e15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 22C10 6 16 6 19 16' fill='none' stroke='%239d90ea' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 12C20 24 25 22 28 9' fill='none' stroke='%23eba75c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image" media="(min-width:901px)">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/stage.js"><link rel="modulepreload" href="js/shaders.js">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<nav id="nav"><a class="home" href="#top">AnthroVLA</a>
+    <a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#results">Results</a><a href="#cite">Cite</a>
+  </nav>
+
+<header class="hero" id="top">
+  <div class="stage" id="hero" role="img" aria-label="3D replay of a real robot log. Drag to orbit."></div>
+  <div class="title">
+    <h1>AnthroVLA</h1>
+    <p class="sub">Towards human-like whole-body intelligence</p>
+    <p class="note">You are watching a real Unitree&nbsp;G1 log. Each ribbon is one action chunk, predicted while the last was still running. The room is a 3D model, motion is smoothed, and hands are fitted to the objects.</p>
+  </div>
+  <figure class="ego">
+    <video id="ego" muted playsinline preload="auto" aria-label="Head camera view from a teleoperated demonstration of the same task"></video>
+    <figcaption>Camera view</figcaption>
+  </figure>
+  <div class="deck">
+    <div class="tabs" id="tabs" role="group" aria-label="Episode"></div>
+    <div class="line">
+      <button id="play" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="go" d="M4 2.500v11l9-5.500z"/></svg></button>
+      <div class="track" id="track" role="slider" tabindex="0" aria-label="Episode time" aria-valuemin="0"><svg id="chunks" preserveAspectRatio="none" aria-hidden="true"></svg><i id="head"></i></div>
+      <p class="clock"><span id="clock">0.0</span> s</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <p class="authors">
+    <span>Xuchuan Chen<sup>1,3*</sup></span> <span>Zekun Qi<sup>1,3*</sup></span> <span>Yintianrun Zhang<sup>2,3*</sup></span> <span>Ruixi Yu<sup>1,3</sup></span> <span>Dairu Liu<sup>2,3</sup></span> <span>Luyang Niu<sup>2,3</sup></span> <span>Yuxuan Wan<sup>2,3</sup></span> <span>Weiheng Liu<sup>2,3</sup></span> <span>Zekai Li<sup>1,3</sup></span> <span>Chenghuai Lin<sup>3</sup></span> <span>Yingsheng Zhang<sup>1,3</sup></span> <span>Zhuo Cao<sup>1,3</sup></span> <span>He Wang<sup>2,3†</sup></span> <span>Li Yi<sup>1,3†</sup></span>
+  </p>
+  <p class="aff"><span><sup>1</sup>Tsinghua University</span> <span><sup>2</sup>Peking University</span> <span><sup>3</sup>Galbot</span> <span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Corresponding author</span></p>
+  <p class="lead">Humanoids can already finish many tasks, but they often do so jerkily, with pauses between action chunks. AnthroVLA plans only where the hands and feet should go, leaves the rest of the body to a tracker trained on human motion, and moves from one chunk to the next without stopping.</p>
+  <!-- Replace the span with <a class="btn" href="https://arxiv.org/abs/..."> once the paper is online. -->
+  <p class="links"><span class="btn off">Paper, coming to arXiv</span> <a class="btn" href="#cite">BibTeX</a></p>
+</section>
+
+<section id="tasks">
+  <h2>Four tasks on a real G1</h2>
+  <p class="cap">Each task is learned from 200 robot and 1,000 human demonstrations. Success is counted over 20 real-world trials.</p>
+  <div class="clips">
+    <figure><video data-speed="1.2" tabindex="0" src="assets/video/rubbish.mp4" poster="assets/video/rubbish.jpg" muted playsinline preload="none"></video><i></i><figcaption><b>75%</b><span>Throw the rubbish into the box</span></figcaption></figure>
+    <figure><video data-speed="1.2" tabindex="0" src="assets/video/curtain.mp4" poster="assets/video/curtain.jpg" muted playsinline preload="none"></video><i></i><figcaption><b>90%</b><span>Pull the curtain</span></figcaption></figure>
+    <figure><video data-speed="1.3" tabindex="0" src="assets/video/wardrobe.mp4" poster="assets/video/wardrobe.jpg" muted playsinline preload="none"></video><i></i><figcaption><b>70%</b><span>Open the wardrobe and take the clothes</span></figcaption></figure>
+    <figure><video data-speed="1.2" tabindex="0" src="assets/video/chair.mp4" poster="assets/video/chair.jpg" muted playsinline preload="none"></video><i></i><figcaption><b>95%</b><span>Pull the chair</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="method" class="wide">
+  <div class="head"><h2>Plan four poses. Move the whole body.</h2>
+  <p class="cap">A task fixes where the hands touch and where the feet land, and rarely anything else.</p></div>
+  <div class="wipe" id="wipe">
+    <div class="stage" id="split" role="img" aria-label="Left: predicted wrist and ankle poses. Right: the full robot."></div>
+    <input type="range" id="wipeR" min="4" max="96" value="50" step="0.5" aria-label="Divider between System 1 and System 0">
+    <i id="bar"><b></b></i>
+  </div>
+  <div class="sides">
+    <div class="side l"><h3>System 1 predicts</h3><p>Poses of two wrists and two ankles, plus hand commands. A vision-language-action model built on Qwen3.5-2B, pretrained on about 50,000 hours of egocentric human video.</p></div>
+    <div class="side r"><h3>System 0 completes</h3><p>Every joint, 50 times a second. One whole-body tracker, trained once on over 4,000 hours of human motion and reused for all tasks.</p></div>
+  </div>
+</section>
+
+<section id="artc">
+  <h2>Every chunk stays where it was predicted</h2>
+  <p class="cap">A walking robot predicts each chunk in a body frame that has moved by the time the chunk arrives. Anchored real-time chunking (A-RTC) keeps the original frame, so the next chunk continues the last one exactly. Re-anchoring to the latest pose tears the plan apart.</p>
+  <div class="plan">
+    <div class="planbar">
+      <div class="seg" id="anchor" role="group" aria-label="Anchor"><button value="0" aria-pressed="true">A-RTC, fixed anchor</button><button value="1" aria-pressed="false">Re-anchored on arrival</button></div>
+      <p class="jump"><b id="jump">0</b><span>mm between old and new plan at take-over, 95th percentile</span></p>
+    </div>
+    <div class="planwrap"><canvas id="plan" role="img" aria-label="Top view of the room with both wrist targets, from the desk to the bin"></canvas></div>
+    <p class="fine">Top view of the wrist targets while the robot carries the bottle from the desk to the bin, in the rubbish episode above. Colours alternate by chunk, and the percentile covers the whole episode, including the start-up transition, where even the fixed anchor jumps. The curves are smoothed for display, the millimetre value is not. The re-anchored version is recomputed from the same log and was not run on the robot.</p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Smooth across chunks</h3>
+      <p>How abruptly the commanded wrists and ankles change course when a new chunk takes over, in simulation (second difference, 95th percentile). On the real robot, A-RTC measures 9.2&nbsp;mm.</p>
+      <div class="bars" id="bars">
+        <span class="n">Synchronous</span><div class="b" data-tip="Synchronous: 123 mm"><i style="--w:62.0%"></i><em>123 mm</em></div>
+        <span class="n">Asynchronous</span><div class="b" data-tip="Asynchronous: 116 mm"><i style="--w:58.5%"></i><em>116 mm</em></div>
+        <span class="n">Re-anchored RTC</span><div class="b" data-tip="Re-anchored RTC: 105 mm"><i style="--w:52.9%"></i><em>105 mm</em></div>
+        <span class="n us">A-RTC</span><div class="b us" data-tip="A-RTC: 10.6 mm"><i style="--w:5.3%"></i><em>10.6 mm</em></div>
+      </div>
+    </div>
+    <div>
+      <h3>Consistent, not accurate</h3>
+      <p>How far from the demonstrator the robot stops, in simulation. An odometry that is at least 40% off still works, as long as training labels and deployment share it.</p>
+      <table class="mat">
+        <thead><tr><td></td><th scope="col">Deployed: accurate</th><th scope="col">Deployed: 40% off</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Labels: accurate</th><td class="ok"><b>49</b> mm</td><td class="bad"><b>363</b> mm</td></tr>
+          <tr><th scope="row">Labels: 40% off</th><td class="bad"><b>267</b> mm</td><td class="ok"><b>97</b> mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>What human video adds</h2>
+  <p class="cap">Real-robot success rate, 20 trials per task. Without egocentric pretraining, the same model drops from 82.5% to 47.5%.</p>
+  <div class="scroll"><table class="res">
+    <thead><tr><td></td><th scope="col">Rubbish</th><th scope="col">Curtain</th><th scope="col">Wardrobe</th><th scope="col">Chair</th><th scope="col">Mean</th></tr></thead>
+    <tbody id="res">
+      <tr class="us"><th scope="row">AnthroVLA</th><td><span>75%</span><i style="width:75%"></i></td><td><span>90%</span><i style="width:90%"></i></td><td><span>70%</span><i style="width:70%"></i></td><td><span>95%</span><i style="width:95%"></i></td><td><span>82.5%</span><i style="width:82.5%"></i></td></tr>
+      <tr><th scope="row">GR00T N1.7</th><td><span>70%</span><i style="width:70%"></i></td><td><span>85%</span><i style="width:85%"></i></td><td><span>60%</span><i style="width:60%"></i></td><td><span>75%</span><i style="width:75%"></i></td><td><span>72.5%</span><i style="width:72.5%"></i></td></tr>
+      <tr><th scope="row">No egocentric pretraining</th><td><span>35%</span><i style="width:35%"></i></td><td><span>80%</span><i style="width:80%"></i></td><td><span>20%</span><i style="width:20%"></i></td><td><span>55%</span><i style="width:55%"></i></td><td><span>47.5%</span><i style="width:47.5%"></i></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="mt">Smoother than its own teleoperation</h2>
+  <p class="cap">The same G1, driven by AnthroVLA and by a human teleoperator. Lower is smoother.</p>
+  <div class="smooth" id="smooth">
+    <div><h3>Wrist jerk</h3><small>m/s³</small><div class="lab us">AnthroVLA</div><div class="b us" data-tip="AnthroVLA: 155 m/s³"><i style="--w:19.5%"></i><em>155</em></div><div class="lab">Teleoperation</div><div class="b" data-tip="Teleoperation: 621 m/s³"><i style="--w:78.0%"></i><em>621</em></div></div>
+    <div><h3>Joint jerk</h3><small>rad/s³</small><div class="lab us">AnthroVLA</div><div class="b us" data-tip="AnthroVLA: 373 rad/s³"><i style="--w:53.5%"></i><em>373</em></div><div class="lab">Teleoperation</div><div class="b" data-tip="Teleoperation: 544 rad/s³"><i style="--w:78.0%"></i><em>544</em></div></div>
+    <div><h3>Pauses</h3><small>per minute</small><div class="lab us">AnthroVLA</div><div class="b us" data-tip="AnthroVLA: 1.5 per minute"><i style="--w:35.5%"></i><em>1.5</em></div><div class="lab">Teleoperation</div><div class="b" data-tip="Teleoperation: 3.3 per minute"><i style="--w:78.0%"></i><em>3.3</em></div></div>
+  </div>
+</section>
+
+<section id="data">
+  <h2>Learning from human</h2>
+  <p class="cap">About 50,000 hours of first-person video teach System 1 how hands meet objects. The hand trajectory is the action label, so no retargeting is needed. Amber and violet mark the labelled left and right hands, and each ribbon shows where the wrist goes in the next 1.2 seconds.</p>
+  <div class="egos"><canvas height="1224" role="img" aria-label="Moving wall of 24 first-person clips of everyday work, from sewing to cooking and planting, with both hands and their next motion drawn in light"></canvas><video data-speed="1.2" src="assets/video/human.mp4" poster="assets/video/human.jpg" width="2440" height="1224" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <p class="fine">24 clips from the Mecka dataset, one of five used for pretraining.</p>
+
+  <div class="roomt">
+    <div>
+      <h3>A digital twin of the room</h3>
+      <p>We modelled the test room, its furniture and the parts that move. Here the robot's real logs replay inside it.</p>
+    </div>
+    <div class="tabs" id="ttabs" role="group" aria-label="Log replayed in the twin"></div>
+  </div>
+  <div class="room" id="room">
+    <div class="twinbox" id="twin" role="img" aria-label="3D model of the test room with the robot replaying a real log. Drag to look around."></div>
+    <button id="whole">See the whole room</button>
+    <figure class="eye">
+      <div class="cmp" id="cmp" style="--x:50%">
+        <canvas id="eyeT" width="600" height="448" role="img" aria-label="Head camera view rendered in the twin"></canvas><canvas class="top" id="eyeR" width="300" height="224" role="img" aria-label="Head camera image from the log"></canvas>
+        <span class="tl">Real</span><span class="tr">Twin</span><i></i>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare real and rendered view">
+      </div>
+      <figcaption>Head camera, same pose, same moment</figcaption>
+    </figure>
+  </div>
+  <p class="fine roomf">For this page, each log is aligned to the model and the objects follow the logged hands and feet. Motion is smoothed, planted feet are held still, and the right hand is moved to fit the modelled furniture. The head-camera comparison steps through images recorded in the log, with the twin rendered at the same moments. In the paper, the twin runs in physics simulation and the head camera is rendered from Gaussian splats.</p>
+</section>
+
+<section id="cite">
+  <h2>Cite</h2>
+  <div class="bib"><button id="copy">Copy</button><pre id="bibt">@misc{chen2026anthrovla,
+  title  = {AnthroVLA: Towards Human-Like Whole-Body Intelligence},
+  author = {Chen, Xuchuan and Qi, Zekun and Zhang, Yintianrun and Yu, Ruixi and
+            Liu, Dairu and Niu, Luyang and Wan, Yuxuan and Liu, Weiheng and
+            Li, Zekai and Lin, Chenghuai and Zhang, Yingsheng and Cao, Zhuo and
+            Wang, He and Yi, Li},
+  year   = {2026},
+  url    = {https://galaxygeneralrobotics.github.io/anthrovla/}
+}</pre></div>
+</section>
+</main>
+<dialog id="big"><video muted loop playsinline controls></video><button aria-label="Close">Close</button></dialog>
+<div id="tip" role="status"></div>
+
+</body>
+</html>
