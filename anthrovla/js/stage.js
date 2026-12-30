@@ -25,7 +25,7 @@ const FLIP = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1];
 // ---- files
 const get = async (f, kind) => { const r = await fetch(DIR + f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return kind === 'gz' ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : r[kind](); };
 const image = async (f) => createImageBitmap(await get(f, 'blob'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-export const SPEED = 1.2; // of every 3D replay, against the real robot
+export const SPEED = 1.2;
 const logs = {};
 export const loadLog = (name) => logs[name] ??= Promise.all([get(name + '.json', 'json'), get(name + '.bin', 'gz')]).then(([log, b]) => {
   log.q = new Int16Array(b, 0, log.frames * log.nq); log.keys = new Int16Array(b, log.frames * log.nq * 2);
