@@ -5,7 +5,7 @@ const NAMES = { curtain: 'Curtain', rubbish: 'Rubbish', wardrobe: 'Wardrobe', ch
 const press = (group, on) => all('button', group).forEach((b) => b.setAttribute('aria-pressed', b === on || b.value === on));
 const tabs = (group, names, pick) => { group.innerHTML = names.map((n) => `<button value="${n}">${NAMES[n]}</button>`).join(''); group.onclick = (e) => { if (e.target.value) pick(e.target.value); }; };
 // keeps a head-camera video on the clock of the 3D replay: small drift is caught up by speed, large drift by a jump
-const follow = (v, s, on) => { const d = s / 50 - v.currentTime; if (v.readyState < 1 || v.seeking) return; if (on && v.paused) v.play().catch(() => {}); if (!on && !v.paused) v.pause(); if (Math.abs(d) > (on ? 0.25 : 0.02)) v.currentTime = s / 50; else v.playbackRate = SPEED * (on && Math.abs(d) > 0.03 ? 1 + d : 1); };
+const follow = (v, s, on) => { const t = s / 50 / SPEED, d = t - v.currentTime; if (v.readyState < 1 || v.seeking) return; if (on && v.paused) v.play().catch(() => {}); if (!on && !v.paused) v.pause(); if (Math.abs(d) > (on ? 0.25 : 0.02)) v.currentTime = t; else v.playbackRate = on && Math.abs(d) > 0.03 ? 1 + d : 1; };
 const film = (v, name) => { v.src = `assets/video/ego_${name}.mp4`; };
 const once = (el, margin, run) => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); run(); } }, { rootMargin: margin }).observe(el);
 
@@ -91,8 +91,8 @@ const clips = all('.clips video, .egos video'), shown = new Set(); let playing =
 const start = (v) => { if (playing !== v) playing?.pause(); playing = v ?? null; if (!calm) v?.play().catch(() => {}); };
 const after = (v) => { const on = clips.filter((c) => shown.has(c)); return on[(on.indexOf(v) + 1) % on.length]; };
 const seen = new IntersectionObserver((es) => { es.forEach((e) => shown[e.isIntersecting ? 'add' : 'delete'](e.target)); if (!shown.has(playing)) start(after(null)); }, { threshold: 0.3 });
-clips.forEach((v) => { v.defaultPlaybackRate = v.playbackRate = +v.dataset.speed; seen.observe(v); v.controls = calm; v.onplay = () => v.parentElement.classList.add('on'); v.onpause = () => v.parentElement.classList.remove('on'); v.ontimeupdate = () => v.parentElement.style.setProperty('--p', v.currentTime / v.duration || 0); v.onended = () => start(after(v)); v.onpointerenter = v.onfocus = () => start(v); });
-const big = $('big'), reel = big.querySelector('video'), open = (v) => { playing?.pause(); reel.defaultPlaybackRate = v.playbackRate; reel.src = v.currentSrc || v.src; reel.currentTime = v.currentTime; big.showModal(); reel.play().catch(() => {}); };
+clips.forEach((v) => { seen.observe(v); v.controls = calm; v.onplay = () => v.parentElement.classList.add('on'); v.onpause = () => v.parentElement.classList.remove('on'); v.ontimeupdate = () => v.parentElement.style.setProperty('--p', v.currentTime / v.duration || 0); v.onended = () => start(after(v)); v.onpointerenter = v.onfocus = () => start(v); });
+const big = $('big'), reel = big.querySelector('video'), open = (v) => { playing?.pause(); reel.src = v.currentSrc || v.src; reel.currentTime = v.currentTime; big.showModal(); reel.play().catch(() => {}); };
 all('.clips video').forEach((v) => { v.onclick = () => open(v); v.onkeydown = (e) => { if (e.key === 'Enter') open(v); }; }); big.onclick = (e) => { if (e.target !== reel) big.close(); }; big.onclose = () => { reel.pause(); reel.removeAttribute('src'); reel.load(); start(playing); };
 // the wall of first-person clips: one video, cut into four rows that drift in opposite directions and run faster while the page scrolls
 const wall = document.querySelector('.egos canvas'), pen = wall.getContext('2d'), tape = document.querySelector('.egos video'), still = new Image(), ROW = 308, LOOP = 2448; let shift = 0, rush = 0, lastY = scrollY, before = 0, rolling = 0;
